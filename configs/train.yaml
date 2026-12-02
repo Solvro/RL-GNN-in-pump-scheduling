@@ -1,0 +1,13 @@
+# Główny config treningu. Nadpisywanie z CLI, np.:
+#   python train.py model=mlp network=anytown seed=1
+defaults:
+  - network: anytown
+  - env: default
+  - model: gnn
+  - algo: ppo
+  - curriculum: none
+  - safety: default
+  - _self_
+  - experiment: null   # gotowe zestawy ustawień z configs/experiment/
+
+seed: 0

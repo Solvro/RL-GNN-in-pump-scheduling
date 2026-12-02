@@ -1,0 +1,10 @@
+# Ewaluacja wytrenowanej polityki albo baseline'u na wybranej sieci.
+defaults:
+  - network: anytown
+  - env: default
+  - safety: default
+  - baseline: rules
+  - _self_
+
+checkpoint: null   # ścieżka do polityki; null = oceniamy baseline
+seed: 0
