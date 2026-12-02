@@ -1,0 +1,5 @@
+# EPANET Net1: 1 źródło, 1 pompa, 1 zbiornik (biblioteka WNTR)
+name: net1
+source: Net1
+pressure_min_m: 20
+pressure_max_m: 120   # Net1 ma naturalnie wysokie ciśnienia: 78-90 m w normalnej pracy

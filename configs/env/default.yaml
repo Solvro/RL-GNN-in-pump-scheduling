@@ -1,0 +1,30 @@
+# Środowisko: symulacja, akcje, scenariusze popytu i nagroda.
+# Wbudowane reguły sterowania z plików .inp są zawsze usuwane, tryb hydrauliczny to PDD.
+step_s: 3600              # krok decyzji (1 h); np. 900 = 15 min
+horizon_h: 24
+action_type: onoff        # onoff | speed
+speed_range: [0.6, 1.0]   # tylko dla speed: poniżej minimum pompa jest wyłączona
+
+pdd:                      # popyt zależny od ciśnienia
+  minimum_pressure_m: 0
+  required_pressure_m: 20
+  exponent: 0.5
+
+# Cena energii dla każdej godziny doby (jednostki względne).
+# Przykładowa taryfa dwustrefowa, tanio 22-6 - do podmiany na właściwą.
+tariff: [0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0,
+         1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 0.5]
+
+demand:                   # niepewność popytu (odchylenia standardowe mnożników)
+  episode_scale_std: 0.1  # wspólny mnożnik całej sieci na dobę
+  node_scale_std: 0.05    # osobny mnożnik dla każdego węzła
+  forecast_noise_std: 0.1 # szum prognozy popytu w obserwacji
+
+init_tank_level_frac: null  # [min, max] = losowy poziom startowy zbiorników; null = z pliku .inp
+tank_bound_tol: 0.01        # zbiornik poniżej 1% / powyżej 99% zakresu = naruszenie
+
+reward_weights:           # wagi kar w nagrodzie (do strojenia); koszt energii ma wagę 1
+  pressure: 10.0
+  tank: 1.0
+  switch: 0.05
+  final_level: 10.0

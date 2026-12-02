@@ -1,0 +1,5 @@
+# EPANET Net3: 2 pompy, 3 zbiorniki, 2 źródła (biblioteka WNTR)
+name: net3
+source: Net3          # nazwa z biblioteki WNTR albo ścieżka do pliku .inp
+pressure_min_m: 20
+pressure_max_m: 80

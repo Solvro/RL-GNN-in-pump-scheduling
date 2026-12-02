@@ -1,6 +1,6 @@
 # Ewaluacja wytrenowanej polityki albo baseline'u na wybranej sieci.
 defaults:
-  - network: anytown
+  - network: net3
   - env: default
   - safety: default
   - baseline: rules

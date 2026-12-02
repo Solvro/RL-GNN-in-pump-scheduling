@@ -11,10 +11,10 @@ dist/
 .eggs/
 wheels/
 
-# Virtual environments
-.venv/
-venv/
-env/
+# Virtual environments (only in the repo root: configs/env and src/.../env are code)
+/.venv/
+/venv/
+/env/
 
 # Environment variables / secrets
 .env
@@ -45,6 +45,10 @@ htmlcov/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Hydra outputs
+outputs/
+multirun/
 
 # Local files
 .local
